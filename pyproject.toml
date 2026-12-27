@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "h5-shipcheck"
+version = "0.1.0"
+description = "Pre-publish checks for HTML5 mini-games: missing assets, CDN deps, gesture conflicts, size."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["html5", "gamedev", "mini-game", "linter", "webview", "itch-io"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Games/Entertainment",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+h5-shipcheck = "h5_shipcheck.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/luojunjie596-glitch/h5-shipcheck"
+Issues = "https://github.com/luojunjie596-glitch/h5-shipcheck/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,17 @@
+<html>
+<head>
+<script src="https://cdn.example.com/engine.js"></script>
+<script src="http://insecure.example.com/ads.js"></script>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<audio autoplay src="music.mp3"></audio>
+<img src="Hero.PNG">
+<script src="main.js"></script>
+<script>
+addEventListener('keydown', (e) => { if (e.code === 'Space') jump(); });
+eval(localStorage.getItem('level'));
+</script>
+</body>
+</html>

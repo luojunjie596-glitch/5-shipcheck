@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Tap the Cat</title>
+<style>
+  html, body { margin: 0; height: 100%; overscroll-behavior: none; }
+  canvas { display: block; touch-action: none; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<script>
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+let score = 0;
+try { score = Number(localStorage.getItem('score') || 0); } catch (e) { /* storage unavailable */ }
+
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = innerWidth * dpr;
+  canvas.height = innerHeight * dpr;
+  canvas.style.width = innerWidth + 'px';
+  canvas.style.height = innerHeight + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  draw();
+}
+function draw() {
+  ctx.fillStyle = '#101828'; ctx.fillRect(0, 0, innerWidth, innerHeight);
+  ctx.fillStyle = '#fff'; ctx.font = '48px system-ui';
+  ctx.fillText('🐱 ' + score, 40, 80);
+}
+let audio = null;
+canvas.addEventListener('pointerdown', () => {
+  if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+  if (audio.state === 'suspended') audio.resume();
+  score += 1;
+  try { localStorage.setItem('score', String(score)); } catch (e) {}
+  draw();
+});
+canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+addEventListener('resize', resize);
+resize();
+</script>
+</body>
+</html>
